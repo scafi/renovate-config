@@ -1,0 +1,39 @@
+{
+  "extends": [
+    "config:recommended", ":rebaseStalePrs", ":semanticCommits", ":semanticCommitTypeAll(chore)"
+  ],
+  "assignees": ["nicolasfara"],
+  "automerge": true,
+  "dependencyDashboard": {
+    "enabled": true
+  },
+  "labels": ["dependencies"],
+  "git-submodules": {
+    "enabled": true
+  },
+  "forkProcessing": "enabled",
+  "packageRules": [
+    {
+      "description": "Wait one day before proposing updates",
+      "matchPackageNames": ["*"],
+      "internalChecksFilter": "strict",
+      "minimumReleaseAge": "1 day"
+    },
+    {
+      "description": "Wait three days for npm updates (npm retraction time)",
+      "matchDatasources": ["npm"],
+      "internalChecksFilter": "strict",
+      "minimumReleaseAge": "3 days"
+    },
+    {
+      "description": "Updates to GitHub Actions should be tagged as 'ci'",
+      "matchFileNames": [".github/workflows/*.yml", ".github/workflows/*.yaml"],
+      "semanticCommitType": "ci"
+    }
+  ],
+  "prConcurrentLimit": 25,
+  "prHourlyLimit": 0,
+  "separateMajorMinor": true,
+  "separateMinorPatch": true,
+  "separateMultipleMajor": true
+}

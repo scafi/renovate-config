@@ -1,0 +1,15 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": [
+    "./base"
+  ],
+  "packageRules": [
+    {
+      "description": "Trigger a patch update on Scala upgrades",
+      "matchPackageNames": [
+        "org.scala-lang{/,}**"
+      ],
+      "semanticCommitScope": "core-deps"
+    }
+  ]
+}
